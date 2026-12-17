@@ -244,7 +244,7 @@ function drawHUD(){
   if(G.redFx>0){ctx.fillStyle=`rgba(255,0,0,${G.redFx*.3})`;ctx.fillRect(0,0,W,H)}
   if(G.flash>0){ctx.fillStyle=`rgba(255,240,220,${G.flash*.6})`;ctx.fillRect(0,0,W,H)}
   if(G.slow>0){const k=1-G.slow/G.slowT;ctx.globalAlpha=clamp(k*2,0,1);txt('TURBINE ONLINE',W/2,H/2+8,WHITE,110,'center',TF,400,10);ctx.globalAlpha=1}
-  if(paused)overlay('PAUSED',['Press Esc to resume'],'');
+  if(paused)overlay('PAUSED',['Press Esc or P to resume'],'');
 }
 
 /* ---------- cinematic shots ---------- */
