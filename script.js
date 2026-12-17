@@ -353,10 +353,10 @@ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')held.l=0;if(k==='arrowright'||k==='d')held.r=0});
 window.addEventListener('blur',()=>{held.l=held.r=0});
 const $=id=>document.getElementById(id);
-$('bUp').onclick=()=>{audioOn();setThrottle(G?G.thr+.025:0);cv.focus()};$('bDown').onclick=()=>{setThrottle(G?G.thr-.025:0);cv.focus()};
-$('bBrace').onclick=()=>{brace();cv.focus()};$('bFlare').onclick=()=>{flare();cv.focus()};
+$('bUp').onclick=()=>{audioOn();setThrottle(G?G.thr+.025:0);cv.focus()};$('bDown').onclick=()=>{audioOn();setThrottle(G?G.thr-.025:0);cv.focus()};
+$('bBrace').onclick=()=>{audioOn();brace();cv.focus()};$('bFlare').onclick=()=>{audioOn();flare();cv.focus()};
 $('bStart').onclick=()=>{enter();cv.focus()};$('bRestart').onclick=()=>{restart();cv.focus()};
-$('bLevels').onclick=()=>{toMenu();cv.focus()};$('bSkip').onclick=()=>{if(S==='STORY')storyDone();cv.focus()};
+$('bLevels').onclick=()=>{audioOn();toMenu();cv.focus()};$('bSkip').onclick=()=>{audioOn();if(S==='STORY')storyDone();cv.focus()};
 
 /* ---------- sound design: trailer braams, whooshes, a hum that follows the drum ---------- */
 let AC=null,humO=null,humG=null;
