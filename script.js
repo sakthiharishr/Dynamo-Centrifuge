@@ -67,6 +67,7 @@ const save=()=>{try{localStorage.setItem('dyn-prog',JSON.stringify(prog))}catch(
 const unlocked=i=>i===0||(prog.stars[i-1]||0)>0;
 
 let S='MENU',lvl=0,G=null,menuSel=0,story=null,paused=false,muted=false,mouseAim=null;
+const held={};
 
 function loadLevel(i){
   lvl=i;const c=LEVELS[i],queue=[],nw=Math.ceil(c.ores/3);
@@ -103,6 +104,7 @@ function update(dt){
   if(!G)return;G.anim+=dt;
   if(S==='STORY'){story.t+=dt;G.rot+=dt*1.2;return}
   if(S!=='PLAY'||paused)return;
+  if(held.l)G.aim-=3*dt;if(held.r)G.aim+=3*dt;
   // slow motion finale
   if(G.slow>0){G.slow-=dt;dt*=.22;if(G.slow<=0){end(true);return}}
   const c=G.c;G.t+=dt;if(!G.ended)G.left-=dt;
@@ -333,7 +335,6 @@ function enter(){audioOn();if(S==='MENU')chooseLevel(menuSel);else if(S==='STORY
   else if(S==='RESULT'){if(lvl<LEVELS.length-1){menuSel=lvl+1;startLevel(lvl+1,true)}else startEnding()}else if(S==='LOSE')startLevel(lvl,false)}
 function restart(){audioOn();if(S==='MENU'||S==='STORY')return;startLevel(lvl,false)}
 function toMenu(){S='MENU';story=null;paused=false;menuSel=lvl;G=null}
-const held={};
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k===' '||k.startsWith('arrow'))e.preventDefault();
   if(S==='PLAY'&&!paused){if(k==='arrowleft'||k==='a')held.l=1;if(k==='arrowright'||k==='d')held.r=1}
@@ -351,7 +352,6 @@ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
 });
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')held.l=0;if(k==='arrowright'||k==='d')held.r=0});
 window.addEventListener('blur',()=>{held.l=held.r=0});
-setInterval(()=>{if(S==='PLAY'&&G&&!paused){if(held.l)G.aim-=.05;if(held.r)G.aim+=.05}},16);
 const $=id=>document.getElementById(id);
 $('bUp').onclick=()=>{audioOn();setThrottle(G?G.thr+.025:0);cv.focus()};$('bDown').onclick=()=>{setThrottle(G?G.thr-.025:0);cv.focus()};
 $('bBrace').onclick=()=>{brace();cv.focus()};$('bFlare').onclick=()=>{flare();cv.focus()};
