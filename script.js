@@ -315,7 +315,8 @@ function drawMenu(){
   if(!G)G={anim:performance.now()/1000,rot:0};
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);shot('city',(G.anim*.2)%6,'');
   fitTxt('DYNAMO CENTRIFUGE',W/2,170,WHITE,110,6,W-200);txt('A VALLEY IN THE DARK.  ONE SPINNING DRUM.  ONE ENGINEER.',W/2,218,'#c9d0d6',22,'center',SF,600,4);
-  const total=prog.stars.reduce((a,b)=>a+(b||0),0);txt(`SELECT CHAPTER  ·  ★ ${total}/15`,W/2,272,AMBER,28,'center',TF,400,5);
+  const total=prog.stars.reduce((a,b)=>a+(b||0),0),bestSum=prog.best.reduce((a,b)=>a+(b||0),0);
+  txt(`SELECT CHAPTER  ·  ★ ${total}/15${bestSum?`  ·  TOTAL ${bestSum}`:''}`,W/2,272,AMBER,28,'center',TF,400,5);
   MENU_CARDS.forEach(({x,y,w,h,i})=>{const L=LEVELS[i],on=i===menuSel,open=unlocked(i),st=prog.stars[i]||0;
     ctx.fillStyle=on?'rgba(30,34,38,.95)':'rgba(10,12,14,.9)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=on?L.col:'#2a2f34';ctx.lineWidth=on?3:1.5;ctx.strokeRect(x,y,w,h);
     txt(`CHAPTER ${i+1}`,x+w/2,y+36,open?L.col:'#555',20,'center',TF,400,5);fitTxt(L.key,x+w/2,y+92,open?WHITE:'#555',44,1,w-24);
