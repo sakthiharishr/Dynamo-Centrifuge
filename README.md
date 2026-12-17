@@ -16,7 +16,7 @@ The valley city of **Halden** is losing power. Deep underground, a rookie engine
 
 | Action | Input |
 |---|---|
-| Change spin | `↑` `↓`, `W` `S`, scroll wheel, or click the gauge |
+| Change spin | `↑` `↓`, `W` `S`, scroll wheel, or click/drag the gauge |
 | Aim lamp | Mouse, trackpad, `←` `→`, or `A` `D` |
 | Latch ore | Click, `Space`, or `F` |
 | Brace | `Shift` |
