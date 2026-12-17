@@ -229,6 +229,7 @@ function drawHUD(){
   ctx.strokeStyle='#6dffa8';ctx.lineWidth=2;ctx.strokeRect(gx,Y(GREEN[1]),44,Y(GREEN[0])-Y(GREEN[1]));
   const inG=G.w>=GREEN[0]&&G.w<=GREEN[1];ctx.fillStyle=inG?'#6dffa8':AMBER;ctx.fillRect(gx+10,Y(clamp(G.w,0,1)),24,gy+gh-Y(clamp(G.w,0,1)));
   ctx.fillStyle=WHITE;ctx.beginPath();ctx.moveTo(gx+48,Y(G.thr));ctx.lineTo(gx+62,Y(G.thr)-8);ctx.lineTo(gx+62,Y(G.thr)+8);ctx.fill();
+  txt(`${Math.round(G.w*100)}%`,gx+22,gy+gh+50,'#8a939b',14,'center',SF,600,1);
   txt(inG?'IN THE GREEN':G.w<GREEN[0]?'SPIN UP ↑':'TOO FAST ↓',gx+22,gy+gh+28,inG?'#6dffa8':AMBER,17,'center',TF,400,2);
   // legend
   const lx=W-250;ORE.forEach((o,i)=>{ctx.fillStyle=o.c;ctx.beginPath();ctx.arc(lx,190+i*40,8,0,TAU);ctx.fill();txt(`${o.n} → ${RING_NAMES[i]}`,lx+20,196+i*40,'#c9d0d6',17,'left',TF,400,2)});
