@@ -319,7 +319,17 @@ function drawMenu(){
     txt(prog.best[i]?`BEST ${prog.best[i]}`:'NOT PLAYED',x+w/2,y+270,prog.best[i]?'#6dffa8':'#555',18,'center',TF,400,3)});
   film(44);txt('CLICK A CHAPTER OR PRESS 1–5',W/2,H-14,'#8a939b',18,'center',TF,400,4);
 }
+function syncButtons(){
+  const play=S==='PLAY'&&!paused&&G;
+  $('bUp').disabled=!play;$('bDown').disabled=!play;
+  $('bBrace').disabled=!play||!G.c.spike;
+  $('bFlare').disabled=!play||G.flares<=0||G.flare>0;
+  $('bRestart').disabled=S==='MENU'||S==='STORY';
+  $('bLevels').disabled=S==='MENU';
+  $('bSkip').disabled=S!=='STORY';
+}
 function render(){
+  syncButtons();
   if(S==='MENU'){drawMenu();return}
   if(S==='STORY'){drawStory();return}
   drawPit();drawHUD();
