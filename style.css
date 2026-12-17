@@ -20,6 +20,7 @@ canvas:focus-visible{box-shadow:0 0 0 3px #ffb347}
 .bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer;transition:filter .15s,opacity .15s}
 .bar button.alt{background:#14181c;color:#e9ecef}
 .bar button:hover:not(:disabled){filter:brightness(1.12)}
+.bar button:active:not(:disabled){transform:translateY(1px)}
 .bar button:disabled{opacity:.42;cursor:not-allowed}
 .bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:640px){.bar button{flex:1 1 calc(50% - 8px);padding:0 10px;font-size:14px}}
