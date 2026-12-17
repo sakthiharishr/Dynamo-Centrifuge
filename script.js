@@ -358,7 +358,7 @@ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(S==='STORY'){if(k===' ')storyNext();if(k==='s')storyDone();return}
   if(k==='l'&&S!=='MENU'){toMenu();return}
   if(k==='r'){restart();return}
-  if(k==='m'){muted=!muted;return}
+  if(k==='m'){muted=!muted;hum();if(S==='PLAY'&&G)G.fx.push({x:W-140,y:96,t:0,text:muted?'AUDIO MUTED':'AUDIO ON'});return}
   if(S==='MENU'){const L=LEVELS.length;if(/^[1-9]$/.test(k)&&+k<=L)chooseLevel(+k-1);if(k==='arrowright')menuSel=(menuSel+1)%L;if(k==='arrowleft')menuSel=(menuSel+L-1)%L;return}
   if(S!=='PLAY')return;
   if(k==='escape'||k==='p'){paused=!paused;hum();return}
