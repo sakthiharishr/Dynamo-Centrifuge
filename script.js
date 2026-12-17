@@ -71,8 +71,9 @@ const held={};
 
 function loadLevel(i){
   lvl=i;const c=LEVELS[i],queue=[],nw=Math.ceil(c.ores/3);
-  for(let wv=0;wv<nw;wv++){const batch=[];for(let k=0;k<3&&wv*3+k<c.ores;k++)batch.push({ty:k,d:ORE[k].d*rnd(.95,1.05),f:.04,a:rnd(0,TAU),locked:false});
-    const sl=Math.round(c.slag*(wv+1)/nw)-Math.round(c.slag*wv/nw);for(let k=0;k<sl;k++)batch.push({ty:-1,d:rnd(1,3),f:.04,a:rnd(0,TAU),locked:false,slag:true});queue.push(batch)}
+  for(let wv=0;wv<nw;wv++){const batch=[],sl=Math.round(c.slag*(wv+1)/nw)-Math.round(c.slag*wv/nw),nOre=Math.min(3,c.ores-wv*3),nTot=nOre+sl,baseA=rnd(0,TAU);
+    for(let k=0;k<nOre;k++)batch.push({ty:k,d:ORE[k].d*rnd(.95,1.05),f:.04,a:baseA+k*(TAU/nTot)+rnd(-.22,.22),locked:false});
+    for(let k=0;k<sl;k++)batch.push({ty:-1,d:rnd(1,3),f:.04,a:baseA+(nOre+k)*(TAU/nTot)+rnd(-.22,.22),locked:false,slag:true});queue.push(batch)}
   G={c,ores:queue.shift(),queue,waveT:c.wave,total:c.ores,t:0,anim:0,left:c.time,w:0,thr:0,rot:0,aim:-Math.PI/2,hull:3,spikeT:c.spike?rnd(...c.spike):Infinity,warn:false,brace:0,
      flare:0,flares:c.flare,fx:[],parts:[],shake:0,flash:0,punch:0,slow:0,slowT:0,latchCd:0,hits:0,ended:false,ending:false,cam:{z:1,x:0,y:0,r:0},redFx:0};
   paused=false;held.l=held.r=0;mouseAim=null;
