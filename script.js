@@ -75,7 +75,7 @@ function loadLevel(i){
     const sl=Math.round(c.slag*(wv+1)/nw)-Math.round(c.slag*wv/nw);for(let k=0;k<sl;k++)batch.push({ty:-1,d:rnd(1,3),f:.04,a:rnd(0,TAU),locked:false,slag:true});queue.push(batch)}
   G={c,ores:queue.shift(),queue,waveT:c.wave,total:c.ores,t:0,anim:0,left:c.time,w:0,thr:0,rot:0,aim:-Math.PI/2,hull:3,spikeT:c.spike?rnd(...c.spike):Infinity,warn:false,brace:0,
      flare:0,flares:c.flare,fx:[],parts:[],shake:0,flash:0,punch:0,slow:0,slowT:0,latchCd:0,hits:0,ended:false,ending:false,cam:{z:1,x:0,y:0,r:0},redFx:0};
-  paused=false;
+  paused=false;held.l=held.r=0;mouseAim=null;
 }
 function startLevel(i,withStory){loadLevel(i);if(withStory){story={lines:STORY[i],idx:0,t:0,after:'play'};S='STORY';braam()}else S='PLAY'}
 function startEnding(){G.ending=true;story={lines:ENDING,idx:0,t:0,after:'menu'};S='STORY';braam()}
@@ -334,7 +334,7 @@ cv.addEventListener('wheel',e=>{if(S!=='PLAY')return;e.preventDefault();setThrot
 function enter(){audioOn();if(S==='MENU')chooseLevel(menuSel);else if(S==='STORY')storyNext();
   else if(S==='RESULT'){if(lvl<LEVELS.length-1){menuSel=lvl+1;startLevel(lvl+1,true)}else startEnding()}else if(S==='LOSE')startLevel(lvl,false)}
 function restart(){audioOn();if(S==='MENU'||S==='STORY')return;startLevel(lvl,false)}
-function toMenu(){S='MENU';story=null;paused=false;menuSel=lvl;G=null}
+function toMenu(){S='MENU';story=null;paused=false;held.l=held.r=0;mouseAim=null;menuSel=lvl;G=null}
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k===' '||k.startsWith('arrow'))e.preventDefault();
   if(S==='PLAY'&&!paused){if(k==='arrowleft'||k==='a')held.l=1;if(k==='arrowright'||k==='d')held.r=1}
