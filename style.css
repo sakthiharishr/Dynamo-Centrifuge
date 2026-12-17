@@ -17,9 +17,12 @@ h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000;touch-action:none;outline:none}
 canvas:focus-visible{box-shadow:0 0 0 3px #ffb347}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer}
+.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer;transition:filter .15s,opacity .15s}
 .bar button.alt{background:#14181c;color:#e9ecef}
+.bar button:hover:not(:disabled){filter:brightness(1.12)}
+.bar button:disabled{opacity:.42;cursor:not-allowed}
 .bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:640px){.bar button{flex:1 1 calc(50% - 8px);padding:0 10px;font-size:14px}}
 
 .help{max-width:1320px;margin:0 auto;padding:26px max(3vw,12px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px}
 .help h2{font-size:28px;margin-bottom:6px}.help p,.help li{color:var(--mut);margin:0 0 6px}.help ul{margin:0;padding-left:1.1em}
