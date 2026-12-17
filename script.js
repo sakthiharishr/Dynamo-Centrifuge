@@ -132,6 +132,7 @@ function end(win,why){
     G.score=Math.max(100,Math.round(1000+G.left*10+G.hull*150-G.hits*100));G.newBest=!(prog.best[lvl]>=G.score);
     prog.stars[lvl]=Math.max(prog.stars[lvl]||0,G.stars);prog.best[lvl]=Math.max(prog.best[lvl]||0,G.score);save();S='RESULT'}
   else{G.radio=pick(['Reset the drum, rookie. We go again.','Breathe. Then spin.','Again. The valley is waiting.']);S='LOSE';braam(2)}
+  hum();
 }
 
 /* ---------- story flow ---------- */
