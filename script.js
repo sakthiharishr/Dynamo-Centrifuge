@@ -213,8 +213,8 @@ function drawHUD(){
   const tl=Math.max(0,G.left);txt(`${Math.floor(tl/60)}:${String(Math.floor(tl%60)).padStart(2,'0')}`,W-24,32,tl<15?REDC:WHITE,32,'right',TF,400,2);
   txt(`PAR ${c.par}s`,W-110,30,G.t<=c.par?'#6dffa8':'#8a939b',16,'right',TF,400,2);
   if(muted)txt('MUTED [M]',W-210,30,AMBER,16,'right',TF,400,2);
-  const got=G.ores.filter(o=>o.locked&&!o.slag).length;
-  txt(`ORE ${got} / ${G.total}`,W/2,32,WHITE,28,'center',TF,400,3);
+  const got=G.ores.filter(o=>o.locked&&!o.slag).length,readyN=G.ores.filter(o=>!o.locked&&!o.slag&&ringOf(o.f)===o.ty).length;
+  txt(`ORE ${got} / ${G.total}${readyN?` · ${readyN} READY`:''}`,W/2,32,WHITE,28,'center',TF,400,3);
   if(G.queue.length){const nw=Math.ceil(G.total/3);txt(`WAVE ${nw-G.queue.length}/${nw} · NEXT ${Math.ceil(G.waveT)}s`,360,H-16,'#8a939b',16,'center',TF,400,3)}
   for(let k=0;k<3;k++){ctx.fillStyle=k<G.hull?AMBER:'#2a2f34';ctx.fillRect(24+k*36,H-30,28,10)}txt('HULL',140,H-17,'#8a939b',15,'left',SF,600,3);
   if(G.c.flare){txt(`FLARE ×${G.flares}  [Q]`,W-24,H-16,G.flare>0?AMBER:G.flares?WHITE:'#555',18,'right',TF,400,2);
