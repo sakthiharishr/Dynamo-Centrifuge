@@ -14,10 +14,10 @@ h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:
 .top h1{font-size:clamp(36px,5vw,52px)}.top p{margin:0;color:var(--mut)}
 .case{max-width:1320px;margin:0 auto;padding:0 max(3vw,12px)}
 .frame{background:var(--case);border-radius:12px;padding:8px;box-shadow:0 20px 50px -18px #000c}
-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000;touch-action:none;outline:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000;touch-action:none;user-select:none;outline:none}
 canvas:focus-visible{box-shadow:0 0 0 3px #ffb347}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer;transition:filter .15s,opacity .15s}
+.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer;user-select:none;transition:filter .15s,opacity .15s}
 .bar button.alt{background:#14181c;color:#e9ecef}
 .bar button:hover:not(:disabled){filter:brightness(1.12)}
 .bar button:active:not(:disabled){transform:translateY(1px)}
