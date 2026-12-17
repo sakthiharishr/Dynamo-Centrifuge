@@ -226,6 +226,7 @@ function drawHUD(){
   ctx.fillStyle='rgba(10,12,14,.85)';ctx.fillRect(gx-30,gy-50,104,gh+108);ctx.strokeStyle='#2a2f34';ctx.lineWidth=2;ctx.strokeRect(gx-30,gy-50,104,gh+108);
   txt('SPIN',gx+22,gy-22,'#8a939b',20,'center',TF,400,4);
   ctx.fillStyle='#14181c';ctx.fillRect(gx,gy,44,gh);ctx.fillStyle='rgba(109,255,168,.3)';ctx.fillRect(gx,Y(GREEN[1]),44,Y(GREEN[0])-Y(GREEN[1]));
+  ctx.fillStyle='rgba(255,255,255,.18)';[.25,.5,.75].forEach(v=>ctx.fillRect(gx-6,Y(v),6,1));
   ctx.strokeStyle='#6dffa8';ctx.lineWidth=2;ctx.strokeRect(gx,Y(GREEN[1]),44,Y(GREEN[0])-Y(GREEN[1]));
   const inG=G.w>=GREEN[0]&&G.w<=GREEN[1];ctx.fillStyle=inG?'#6dffa8':AMBER;ctx.fillRect(gx+10,Y(clamp(G.w,0,1)),24,gy+gh-Y(clamp(G.w,0,1)));
   ctx.fillStyle=WHITE;ctx.beginPath();ctx.moveTo(gx+48,Y(G.thr));ctx.lineTo(gx+62,Y(G.thr)-8);ctx.lineTo(gx+62,Y(G.thr)+8);ctx.fill();
