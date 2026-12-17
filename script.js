@@ -223,7 +223,7 @@ function drawHUD(){
     if(G.brace>0){ctx.fillStyle='#2a2f34';ctx.fillRect(W/2-50,H-8,100,4);ctx.fillStyle=AMBER;ctx.fillRect(W/2-50,H-8,100*(G.brace/1.2),4)}}
   // spin gauge
   const gx=80,gy=150,gh=420,Y=v=>gy+gh-v*gh;
-  ctx.fillStyle='rgba(10,12,14,.85)';ctx.fillRect(gx-30,gy-50,104,gh+90);ctx.strokeStyle='#2a2f34';ctx.lineWidth=2;ctx.strokeRect(gx-30,gy-50,104,gh+90);
+  ctx.fillStyle='rgba(10,12,14,.85)';ctx.fillRect(gx-30,gy-50,104,gh+108);ctx.strokeStyle='#2a2f34';ctx.lineWidth=2;ctx.strokeRect(gx-30,gy-50,104,gh+108);
   txt('SPIN',gx+22,gy-22,'#8a939b',20,'center',TF,400,4);
   ctx.fillStyle='#14181c';ctx.fillRect(gx,gy,44,gh);ctx.fillStyle='rgba(109,255,168,.3)';ctx.fillRect(gx,Y(GREEN[1]),44,Y(GREEN[0])-Y(GREEN[1]));
   ctx.strokeStyle='#6dffa8';ctx.lineWidth=2;ctx.strokeRect(gx,Y(GREEN[1]),44,Y(GREEN[0])-Y(GREEN[1]));
