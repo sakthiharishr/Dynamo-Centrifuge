@@ -103,7 +103,7 @@ function burst(x,y,c,n){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(80,320);G.
 
 /* ---------- update ---------- */
 function update(dt){
-  if(!G)return;G.anim+=dt;
+  if(!G)return;const rawDt=dt;G.anim+=dt;
   if(S==='STORY'){story.t+=dt;G.rot+=dt*1.2;return}
   if(S!=='PLAY'||paused)return;
   if(held.l)G.aim-=3*dt;if(held.r)G.aim+=3*dt;
@@ -120,7 +120,7 @@ function update(dt){
   G.brace=Math.max(0,G.brace-dt);G.flare=Math.max(0,G.flare-dt);G.latchCd-=dt;
   // intake: the next wave drops in
   if(G.queue.length&&!G.ended){G.waveT-=dt;if(G.waveT<=0){G.waveT=c.wave;G.ores.push(...G.queue.shift());G.fx.push({x:CX,y:CY-60,t:0,text:'INTAKE · NEW ORE'});G.shake=Math.max(G.shake,.15);clank();burst(CX,CY,'#8a939b',30)}}
-  G.shake=Math.max(0,G.shake-dt);G.flash=Math.max(0,G.flash-dt*1.5);G.punch=Math.max(0,G.punch-dt);G.redFx=Math.max(0,G.redFx-dt);
+  G.shake=Math.max(0,G.shake-rawDt);G.flash=Math.max(0,G.flash-rawDt*1.5);G.punch=Math.max(0,G.punch-rawDt);G.redFx=Math.max(0,G.redFx-rawDt);
   for(let i=G.parts.length-1;i>=0;i--){const p=G.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt;if(p.t<=0){G.parts[i]=G.parts[G.parts.length-1];G.parts.pop()}}
   for(let i=G.fx.length-1;i>=0;i--){if((G.fx[i].t+=dt)>=1.4)G.fx.splice(i,1)}
   hum();
