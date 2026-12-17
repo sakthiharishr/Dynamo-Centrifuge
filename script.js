@@ -139,9 +139,12 @@ function storyDone(){if(story.after==='play'){loadLevel(lvl);S='PLAY';story=null
 /* ---------- film look: grain, vignette, letterbox ---------- */
 const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);
   for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);return ctx.createPattern(c,'repeat')})();
+const vigGrad=(()=>{const v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');return v})();
+const pitGrad=(()=>{const g=ctx.createRadialGradient(CX,CY,40,CX,CY,620);g.addColorStop(0,'#1a2026');g.addColorStop(1,'#050607');return g})();
+const flareGrad=(()=>{const fl=ctx.createRadialGradient(CX,CY,2,CX,CY,90);fl.addColorStop(0,'rgba(255,230,180,.9)');fl.addColorStop(.2,'rgba(255,180,90,.25)');fl.addColorStop(1,'rgba(255,160,80,0)');return fl})();
 function film(bars){
   ctx.save();ctx.globalAlpha=.07;ctx.fillStyle=grain;ctx.translate(rnd(-128,0),rnd(-128,0));ctx.fillRect(0,0,W+256,H+256);ctx.restore();
-  const v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=vigGrad;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,bars);ctx.fillRect(0,H-bars,W,bars);
 }
 function txt(s,x,y,c,sz,al='center',fam=SF,w=400,sp=0){ctx.font=`${w} ${sz}px ${fam}`;ctx.textAlign=al;ctx.fillStyle=c;if(sp&&ctx.letterSpacing!==undefined)ctx.letterSpacing=sp+'px';ctx.fillText(s,x,y);if(ctx.letterSpacing!==undefined)ctx.letterSpacing='0px'}
@@ -157,7 +160,7 @@ function drawPit(){
   const lx=Math.cos(G.aim)*18,ly=Math.sin(G.aim)*12;cam.x+=(lx-cam.x)*.05;cam.y+=(ly-cam.y)*.05;cam.r+=((G.slow>0?.05:0)-cam.r)*.06;
   ctx.save();const sh=G.shake*14;ctx.translate(W/2+rnd(-sh,sh),H/2+rnd(-sh,sh));ctx.rotate(cam.r);ctx.scale(cam.z,cam.z);ctx.translate(-W/2-cam.x,-H/2-cam.y);
   // concrete pit
-  const g=ctx.createRadialGradient(CX,CY,40,CX,CY,620);g.addColorStop(0,'#1a2026');g.addColorStop(1,'#050607');ctx.fillStyle=g;ctx.fillRect(-100,-100,W+200,H+200);
+  ctx.fillStyle=pitGrad;ctx.fillRect(-100,-100,W+200,H+200);
   ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=2;for(let k=0;k<14;k++){ctx.beginPath();ctx.arc(CX,CY,R+40+k*28,0,TAU);ctx.stroke()}
   // drum
   ctx.save();ctx.translate(CX,CY);ctx.rotate(G.rot);
@@ -180,7 +183,7 @@ function drawPit(){
   for(const o of G.ores)if(o.locked&&!o.slag)drawOre(o,true,true);
   // hub + lamp lens flare
   ctx.fillStyle='#b8692c';ctx.beginPath();ctx.arc(CX,CY,16,0,TAU);ctx.fill();
-  const fl=ctx.createRadialGradient(CX,CY,2,CX,CY,90);fl.addColorStop(0,'rgba(255,230,180,.9)');fl.addColorStop(.2,'rgba(255,180,90,.25)');fl.addColorStop(1,'rgba(255,160,80,0)');ctx.fillStyle=fl;ctx.fillRect(CX-90,CY-90,180,180);
+  ctx.fillStyle=flareGrad;ctx.fillRect(CX-90,CY-90,180,180);
   ctx.fillStyle='rgba(255,200,140,.18)';ctx.fillRect(CX-260,CY-1.5,520,3);
   G.parts.forEach(p=>{ctx.globalAlpha=clamp(p.t*1.5,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)});ctx.globalAlpha=1;
   ctx.restore();
