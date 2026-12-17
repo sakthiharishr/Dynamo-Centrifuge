@@ -121,8 +121,8 @@ function update(dt){
   // intake: the next wave drops in
   if(G.queue.length&&!G.ended){G.waveT-=dt;if(G.waveT<=0){G.waveT=c.wave;G.ores.push(...G.queue.shift());G.fx.push({x:CX,y:CY-60,t:0,text:'INTAKE · NEW ORE'});G.shake=Math.max(G.shake,.15);clank();burst(CX,CY,'#8a939b',30)}}
   G.shake=Math.max(0,G.shake-dt);G.flash=Math.max(0,G.flash-dt*1.5);G.punch=Math.max(0,G.punch-dt);G.redFx=Math.max(0,G.redFx-dt);
-  G.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt});G.parts=G.parts.filter(p=>p.t>0);
-  G.fx=G.fx.filter(f=>(f.t+=dt)<1.4);
+  for(let i=G.parts.length-1;i>=0;i--){const p=G.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt;if(p.t<=0){G.parts[i]=G.parts[G.parts.length-1];G.parts.pop()}}
+  for(let i=G.fx.length-1;i>=0;i--){if((G.fx[i].t+=dt)>=1.4)G.fx.splice(i,1)}
   hum();
   if(G.left<=0&&!G.ended)end(false,pick(LOSE.time));
 }
