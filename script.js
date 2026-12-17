@@ -185,6 +185,7 @@ function drawPit(){
   ctx.fillStyle='#b8692c';ctx.beginPath();ctx.arc(CX,CY,16,0,TAU);ctx.fill();
   ctx.fillStyle=flareGrad;ctx.fillRect(CX-90,CY-90,180,180);
   ctx.fillStyle='rgba(255,200,140,.18)';ctx.fillRect(CX-260,CY-1.5,520,3);
+  ctx.strokeStyle=sl?REDC:AMBER;ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,R+32,G.aim-.06,G.aim+.06);ctx.stroke();
   G.parts.forEach(p=>{ctx.globalAlpha=clamp(p.t*1.5,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)});ctx.globalAlpha=1;
   ctx.restore();
 }
