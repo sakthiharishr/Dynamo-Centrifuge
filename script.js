@@ -7,6 +7,7 @@ const TF='"Bebas Neue",Impact,sans-serif',SF='Inter,system-ui,sans-serif';
 // ore types: density decides how far out it settles (radius fraction = density × spin² × 0.5)
 const ORE=[{c:'#6dffa8',d:1,n:'LIGHT'},{c:'#5ab8ff',d:2,n:'MEDIUM'},{c:'#ffc83d',d:3,n:'HEAVY'}];
 const ringOf=f=>f<.4?0:f<.7?1:2;
+const RINGS=[[.4,0],[.7,1],[1,2]];
 const GREEN=[.71,.81]; // spin band where every ore type sits in its own ring
 
 /* ---------- chapters ---------- */
@@ -181,7 +182,7 @@ function drawPit(){
   ctx.fillStyle='rgba(255,230,190,.5)';for(let i=0;i<40;i++){const a=G.aim+Math.sin(i*12.9898)*Math.min(c.cone,1.2),r=((i*53+G.anim*20)%(R+50));ctx.fillRect(CX+Math.cos(a)*r,CY+Math.sin(a)*r,1.6,1.6)}ctx.restore();
   // ring guides
   const inGreen=G.w>=GREEN[0]&&G.w<=GREEN[1];
-  [[.4,0],[.7,1],[1,2]].forEach(([f,t])=>{ctx.strokeStyle=ORE[t].c;ctx.globalAlpha=inGreen?.58:.4;ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,f*(R-16),0,TAU);ctx.stroke()});ctx.globalAlpha=1;
+  RINGS.forEach(([f,t])=>{ctx.strokeStyle=ORE[t].c;ctx.globalAlpha=inGreen?.58:.4;ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,f*(R-16),0,TAU);ctx.stroke()});ctx.globalAlpha=1;
   for(const o of G.ores)if(o.locked&&!o.slag)drawOre(o,true,true);
   // hub + lamp lens flare
   ctx.fillStyle='#b8692c';ctx.beginPath();ctx.arc(CX,CY,16,0,TAU);ctx.fill();
