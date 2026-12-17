@@ -345,7 +345,7 @@ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k==='m'){muted=!muted;return}
   if(S==='MENU'){const L=LEVELS.length;if(/^[1-9]$/.test(k)&&+k<=L)chooseLevel(+k-1);if(k==='arrowright')menuSel=(menuSel+1)%L;if(k==='arrowleft')menuSel=(menuSel+L-1)%L;return}
   if(S!=='PLAY')return;
-  if(k==='escape'||k==='p'){paused=!paused;return}
+  if(k==='escape'||k==='p'){paused=!paused;hum();return}
   if(k==='arrowup'||k==='w')setThrottle(G.thr+.025);if(k==='arrowdown'||k==='s')setThrottle(G.thr-.025);
   if(k===' '||k==='f')latch();if(k==='shift')brace();if(k==='q')flare();
 });
@@ -362,7 +362,7 @@ $('bLevels').onclick=()=>{toMenu();cv.focus()};$('bSkip').onclick=()=>{if(S==='S
 let AC=null,humO=null,humG=null;
 function audioOn(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new (window.AudioContext||window.webkitAudioContext)();humO=AC.createOscillator();humG=AC.createGain();const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=400;
   humO.type='sawtooth';humO.frequency.value=40;humG.gain.value=0;humO.connect(f).connect(humG).connect(AC.destination);humO.start()}catch(e){AC=null}}
-function hum(){if(!AC||!humG)return;humG.gain.setTargetAtTime(muted||S!=='PLAY'?0:.03+.05*G.w,AC.currentTime,.1);humO.frequency.setTargetAtTime(38+G.w*70,AC.currentTime,.1)}
+function hum(){if(!AC||!humG)return;const active=!muted&&S==='PLAY'&&!paused&&G;humG.gain.setTargetAtTime(active?.03+.05*G.w:0,AC.currentTime,.1);if(active)humO.frequency.setTargetAtTime(38+G.w*70,AC.currentTime,.1)}
 function braam(kind=0){if(!AC||muted)return;try{const t=AC.currentTime;[55,82.4,110].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(kind===2?f*.8:f,t);if(kind===2)o.frequency.exponentialRampToValueAtTime(f*.5,t+2);
   lp.type='lowpass';lp.frequency.setValueAtTime(200,t);lp.frequency.exponentialRampToValueAtTime(kind===1?1800:900,t+.25);lp.frequency.exponentialRampToValueAtTime(150,t+2.2);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+2.5)})}catch(e){}}
