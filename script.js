@@ -303,13 +303,13 @@ function overlay(head,lines,cta,starList){
   if(starList){['CLEARED','NO HULL DAMAGE',`UNDER ${G.c.par}s`].forEach((n,k)=>{const x=W/2-240+k*240,on=starList[k];ctx.save();ctx.translate(x,y+60);ctx.fillStyle=on?AMBER:'#2a2f34';ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?16:38;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();ctx.restore();txt(n,x,y+128,on?WHITE:'#555',20,'center',TF,400,3)});y+=150}
   lines.forEach((s,i)=>txt(s,W/2,y+50+i*34,'#c9d0d6',22,'center',SF));if(cta)txt(cta,W/2,y+50+lines.length*34+56,AMBER,32,'center',TF,400,4);
 }
-const cards=()=>LEVELS.map((L,i)=>({x:70+i*232,y:300,w:212,h:300,i}));
+const MENU_CARDS=LEVELS.map((L,i)=>({x:70+i*232,y:300,w:212,h:300,i}));
 function drawMenu(){
   if(!G)G={anim:performance.now()/1000,rot:0};
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);shot('city',(G.anim*.2)%6,'');
   fitTxt('DYNAMO CENTRIFUGE',W/2,170,WHITE,110,6,W-200);txt('A VALLEY IN THE DARK.  ONE SPINNING DRUM.  ONE ENGINEER.',W/2,218,'#c9d0d6',22,'center',SF,600,4);
   const total=prog.stars.reduce((a,b)=>a+(b||0),0);txt(`SELECT CHAPTER  ·  ★ ${total}/15`,W/2,272,AMBER,28,'center',TF,400,5);
-  cards().forEach(({x,y,w,h,i})=>{const L=LEVELS[i],on=i===menuSel,open=unlocked(i),st=prog.stars[i]||0;
+  MENU_CARDS.forEach(({x,y,w,h,i})=>{const L=LEVELS[i],on=i===menuSel,open=unlocked(i),st=prog.stars[i]||0;
     ctx.fillStyle=on?'rgba(30,34,38,.95)':'rgba(10,12,14,.9)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=on?L.col:'#2a2f34';ctx.lineWidth=on?3:1.5;ctx.strokeRect(x,y,w,h);
     txt(`CHAPTER ${i+1}`,x+w/2,y+36,open?L.col:'#555',20,'center',TF,400,5);fitTxt(L.key,x+w/2,y+92,open?WHITE:'#555',44,1,w-24);
     if(!open){txt('LOCKED',x+w/2,y+170,'#555',30,'center',TF,400,6);txt('FINISH',x+w/2,y+206,'#555',16,'center',TF,400,3);txt(`${LEVELS[i-1].key} FIRST`,x+w/2,y+228,'#555',16,'center',TF,400,3);return}
@@ -350,7 +350,7 @@ let dragGauge=false;
 const gaugeHit=(x,y)=>x>=50&&x<=154&&y>=100&&y<=600;
 cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(dragGauge&&S==='PLAY'){setThrottle((150+420-y)/420);return}aimAt(x,y)});
 cv.addEventListener('pointerdown',e=>{audioOn();cv.focus();const[x,y]=pos(e);
-  if(S==='MENU'){const c=cards().find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(c)chooseLevel(c.i);return}
+  if(S==='MENU'){const c=MENU_CARDS.find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(c)chooseLevel(c.i);return}
   if(S==='STORY'){storyNext();return}
   if(S!=='PLAY'){enter();return}
   if(gaugeHit(x,y)){dragGauge=true;setThrottle((150+420-y)/420);return} // click or drag the gauge to set spin
