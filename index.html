@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dynamo Centrifuge: a movie-trailer-style physics game set in a power pit under a blacked-out valley city.">
 <title>Dynamo Centrifuge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -16,15 +17,15 @@
 <section class="case">
   <div class="frame">
     <canvas id="cv" width="1280" height="720" tabindex="0" aria-label="Dynamo Centrifuge game. Press Enter to start."></canvas>
-    <div class="bar">
-      <button id="bUp" class="alt">Spin + (↑)</button>
-      <button id="bDown" class="alt">Spin − (↓)</button>
-      <button id="bBrace" class="alt">Brace (Shift)</button>
-      <button id="bFlare" class="alt">Flare (Q)</button>
-      <button id="bStart">Continue (Enter)</button>
-      <button id="bRestart" class="alt">Restart (R)</button>
-      <button id="bLevels" class="alt">Chapters (L)</button>
-      <button id="bSkip" class="alt">Skip scene (S)</button>
+    <div class="bar" role="toolbar" aria-label="Game controls">
+      <button id="bUp" type="button" class="alt">Spin + (↑)</button>
+      <button id="bDown" type="button" class="alt">Spin − (↓)</button>
+      <button id="bBrace" type="button" class="alt">Brace (Shift)</button>
+      <button id="bFlare" type="button" class="alt">Flare (Q)</button>
+      <button id="bStart" type="button">Continue (Enter)</button>
+      <button id="bRestart" type="button" class="alt">Restart (R)</button>
+      <button id="bLevels" type="button" class="alt">Chapters (L)</button>
+      <button id="bSkip" type="button" class="alt">Skip scene (S)</button>
     </div>
   </div>
 </section>
