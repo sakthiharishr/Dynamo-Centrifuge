@@ -338,7 +338,7 @@ function toMenu(){S='MENU';story=null;paused=false;held.l=held.r=0;mouseAim=null
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k===' '||k.startsWith('arrow'))e.preventDefault();
   if(S==='PLAY'&&!paused){if(k==='arrowleft'||k==='a')held.l=1;if(k==='arrowright'||k==='d')held.r=1}
-  if(e.repeat&&!(k==='arrowup'||k==='arrowdown'))return;
+  if(e.repeat&&!(k==='arrowup'||k==='arrowdown'||k==='w'||k==='s'))return;
   if(k==='enter'){enter();return}
   if(S==='STORY'){if(k===' ')storyNext();if(k==='s')storyDone();return}
   if(k==='l'&&S!=='MENU'){toMenu();return}
