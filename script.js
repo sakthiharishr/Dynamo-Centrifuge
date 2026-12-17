@@ -207,8 +207,10 @@ function drawHUD(){
   txt(`ORE ${got} / ${G.total}`,W/2,32,WHITE,28,'center',TF,400,3);
   if(G.queue.length)txt(`NEXT INTAKE ${Math.ceil(G.waveT)}s`,400,H-16,'#8a939b',16,'center',TF,400,3);
   for(let k=0;k<3;k++){ctx.fillStyle=k<G.hull?AMBER:'#2a2f34';ctx.fillRect(24+k*36,H-30,28,10)}txt('HULL',140,H-17,'#8a939b',15,'left',SF,600,3);
-  if(G.c.flare)txt(`FLARE ×${G.flares}  [Q]`,W-24,H-16,G.flares?WHITE:'#555',18,'right',TF,400,2);
-  if(G.c.spike)txt(G.brace>0?'BRACING':'BRACE [SHIFT]',W/2,H-16,G.brace>0?AMBER:'#8a939b',20,'center',TF,400,3);
+  if(G.c.flare){txt(`FLARE ×${G.flares}  [Q]`,W-24,H-16,G.flare>0?AMBER:G.flares?WHITE:'#555',18,'right',TF,400,2);
+    if(G.flare>0){ctx.fillStyle='#2a2f34';ctx.fillRect(W-124,H-8,100,4);ctx.fillStyle=AMBER;ctx.fillRect(W-124,H-8,100*(G.flare/4),4)}}
+  if(G.c.spike){txt(G.brace>0?'BRACING':'BRACE [SHIFT]',W/2,H-16,G.brace>0?AMBER:'#8a939b',20,'center',TF,400,3);
+    if(G.brace>0){ctx.fillStyle='#2a2f34';ctx.fillRect(W/2-50,H-8,100,4);ctx.fillStyle=AMBER;ctx.fillRect(W/2-50,H-8,100*(G.brace/1.2),4)}}
   // spin gauge
   const gx=80,gy=150,gh=420,Y=v=>gy+gh-v*gh;
   ctx.fillStyle='rgba(10,12,14,.85)';ctx.fillRect(gx-30,gy-50,104,gh+90);ctx.strokeStyle='#2a2f34';ctx.lineWidth=2;ctx.strokeRect(gx-30,gy-50,104,gh+90);
