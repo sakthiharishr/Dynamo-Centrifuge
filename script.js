@@ -290,7 +290,7 @@ function drawStory(){
     txt(`CHAPTER ${lvl+1}`,W/2,H/2-90,lv.col,30,'center',TF,400,12);ctx.font=`400 170px ${TF}`;ctx.textAlign='center';ctx.fillStyle=gl;if(ctx.letterSpacing!==undefined)ctx.letterSpacing='8px';ctx.fillText(line,W/2,H/2+70);if(ctx.letterSpacing!==undefined)ctx.letterSpacing='0px';
     txt(lv.sub.toUpperCase(),W/2,H/2+120,'#9aa3ab',24,'center',SF,600,8);ctx.globalAlpha=1;film(90);txt('PRESS ENTER TO BEGIN',W/2,H-34,AMBER,24,'center',TF,400,6);return}
   if(kind==='credits'){const y=H-t*60;fitTxt('DYNAMO CENTRIFUGE',W/2,y,WHITE,90,6);
-    [['A GAME BY','SANJITH G'],['STARRING','MARA · PIP · V.O.L.T.Z.'],['AND','YOU, ENGINEER'],['',''],['THANK YOU FOR PLAYING','']].forEach(([a,b],i)=>{txt(a,W/2,y+130+i*110,'#8a939b',22,'center',SF,600,6);txt(b,W/2,y+170+i*110,WHITE,40,'center',TF,400,4)});
+    [['A GAME BY','Sakthi Harish R'],['STARRING','MARA · PIP · V.O.L.T.Z.'],['AND','YOU, ENGINEER'],['',''],['THANK YOU FOR PLAYING','']].forEach(([a,b],i)=>{txt(a,W/2,y+130+i*110,'#8a939b',22,'center',SF,600,6);txt(b,W/2,y+170+i*110,WHITE,40,'center',TF,400,4)});
     film(90);txt('Enter ▸',W-30,H-34,'#666',18,'right',TF,400,2);return}
   shot(kind,t,who);film(90);
   const a=clamp(t*3,0,1);ctx.globalAlpha=a;
