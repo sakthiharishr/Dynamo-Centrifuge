@@ -90,7 +90,7 @@ function latch(){
     if(o.slag){o.locked=true;slag++;continue}
     if(ringOf(o.f)===o.ty){o.locked=true;got++;const[x,y]=orePos(o);burst(x,y,ORE[o.ty].c,22);G.fx.push({x,y,t:0,text:'LATCHED'})}}
   if(slag){damage('SLAG IN THE COIL');}
-  if(got){G.punch=.18;clank();const left=G.ores.filter(o=>!o.locked&&!o.slag).length;if(!left&&!G.queue.length)finale()}
+  if(got){G.punch=.18;clank();const left=G.ores.filter(o=>!o.locked&&!o.slag).length;if(!left&&!G.queue.length){burst(CX,CY,AMBER,45);finale()}}
   else if(!slag){tick();G.fx.push({x:CX,y:CY+R+30,t:0,text:G.ores.some(o=>!o.locked&&!o.slag&&Math.abs(Math.atan2(Math.sin(o.a-G.aim),Math.cos(o.a-G.aim)))<=cone)?'NOT IN ITS RING: CHECK THE SPIN':'NOTHING IN THE LAMP'})}
 }
 function brace(){if(S!=='PLAY'||paused||G.ended)return;if(G.brace>0)return;G.brace=1.2;whoosh(.3)}
