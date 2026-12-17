@@ -229,7 +229,7 @@ function drawHUD(){
   ctx.fillStyle=WHITE;ctx.beginPath();ctx.moveTo(gx+48,Y(G.thr));ctx.lineTo(gx+62,Y(G.thr)-8);ctx.lineTo(gx+62,Y(G.thr)+8);ctx.fill();
   txt(inG?'IN THE GREEN':G.w<GREEN[0]?'SPIN UP ↑':'TOO FAST ↓',gx+22,gy+gh+28,inG?'#6dffa8':AMBER,17,'center',TF,400,2);
   // legend
-  const lx=W-250;ORE.forEach((o,i)=>{ctx.fillStyle=o.c;ctx.beginPath();ctx.arc(lx,190+i*40,8,0,TAU);ctx.fill();txt(`${o.n} → ${['INNER','MIDDLE','OUTER'][i]}`,lx+20,196+i*40,'#c9d0d6',17,'left',TF,400,2)});
+  const lx=W-250;ORE.forEach((o,i)=>{ctx.fillStyle=o.c;ctx.beginPath();ctx.arc(lx,190+i*40,8,0,TAU);ctx.fill();txt(`${o.n} → ${RING_NAMES[i]}`,lx+20,196+i*40,'#c9d0d6',17,'left',TF,400,2)});
   if(G.c.slag){ctx.fillStyle=REDC;ctx.fillRect(lx-7,303,14,14);txt('SLAG → NEVER',lx+20,316,'#ff8a8a',17,'left',TF,400,2)}
   // alarms and messages
   if(G.c.slag&&slagInBeam()&&!G.ended)txt('SLAG IN THE BEAM · DON’T LATCH',CX,CY+R+70,'#ff8a8a',26,'center',TF,400,4);
@@ -304,6 +304,8 @@ function overlay(head,lines,cta,starList){
   if(starList){['CLEARED','NO HULL DAMAGE',`UNDER ${G.c.par}s`].forEach((n,k)=>{const x=W/2-240+k*240,on=starList[k];ctx.save();ctx.translate(x,y+60);ctx.fillStyle=on?AMBER:'#2a2f34';ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?16:38;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();ctx.restore();txt(n,x,y+128,on?WHITE:'#555',20,'center',TF,400,3)});y+=150}
   lines.forEach((s,i)=>txt(s,W/2,y+50+i*34,'#c9d0d6',22,'center',SF));if(cta)txt(cta,W/2,y+50+lines.length*34+56,AMBER,32,'center',TF,400,4);
 }
+const RING_NAMES=['INNER','MIDDLE','OUTER'];
+const MENU_HINTS=['Learn the spin','Lamp only','Torque spikes','Avoid the slag','Everything'];
 const MENU_CARDS=LEVELS.map((L,i)=>({x:70+i*232,y:300,w:212,h:300,i}));
 function drawMenu(){
   if(!G)G={anim:performance.now()/1000,rot:0};
@@ -314,7 +316,7 @@ function drawMenu(){
     ctx.fillStyle=on?'rgba(30,34,38,.95)':'rgba(10,12,14,.9)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=on?L.col:'#2a2f34';ctx.lineWidth=on?3:1.5;ctx.strokeRect(x,y,w,h);
     txt(`CHAPTER ${i+1}`,x+w/2,y+36,open?L.col:'#555',20,'center',TF,400,5);fitTxt(L.key,x+w/2,y+92,open?WHITE:'#555',44,1,w-24);
     if(!open){txt('LOCKED',x+w/2,y+170,'#555',30,'center',TF,400,6);txt('FINISH',x+w/2,y+206,'#555',16,'center',TF,400,3);txt(`${LEVELS[i-1].key} FIRST`,x+w/2,y+228,'#555',16,'center',TF,400,3);return}
-    txt(['Learn the spin','Lamp only','Torque spikes','Avoid the slag','Everything'][i],x+w/2,y+140,'#c9d0d6',16,'center',SF,600);
+    txt(MENU_HINTS[i],x+w/2,y+140,'#c9d0d6',16,'center',SF,600);
     txt(`${L.ores} ORE · ${L.time}s`,x+w/2,y+170,'#8a939b',18,'center',TF,400,3);
     for(let k=0;k<3;k++)txt('★',x+w/2-30+k*30,y+230,k<st?AMBER:'#2a2f34',30,'center',SF,600);
     txt(prog.best[i]?`BEST ${prog.best[i]}`:'NOT PLAYED',x+w/2,y+270,prog.best[i]?'#6dffa8':'#555',18,'center',TF,400,3)});
