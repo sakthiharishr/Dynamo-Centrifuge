@@ -180,7 +180,8 @@ function drawPit(){
   const sl=slagInBeam(),bg=ctx.createRadialGradient(CX,CY,10,CX,CY,R+60);bg.addColorStop(0,sl?'rgba(255,60,50,.4)':'rgba(255,200,120,.28)');bg.addColorStop(1,sl?'rgba(255,40,40,.06)':'rgba(255,190,110,.03)');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='rgba(255,230,190,.5)';for(let i=0;i<40;i++){const a=G.aim+Math.sin(i*12.9898)*Math.min(c.cone,1.2),r=((i*53+G.anim*20)%(R+50));ctx.fillRect(CX+Math.cos(a)*r,CY+Math.sin(a)*r,1.6,1.6)}ctx.restore();
   // ring guides
-  [[.4,0],[.7,1],[1,2]].forEach(([f,t])=>{ctx.strokeStyle=ORE[t].c;ctx.globalAlpha=.4;ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,f*(R-16),0,TAU);ctx.stroke()});ctx.globalAlpha=1;
+  const inGreen=G.w>=GREEN[0]&&G.w<=GREEN[1];
+  [[.4,0],[.7,1],[1,2]].forEach(([f,t])=>{ctx.strokeStyle=ORE[t].c;ctx.globalAlpha=inGreen?.58:.4;ctx.lineWidth=2;ctx.beginPath();ctx.arc(CX,CY,f*(R-16),0,TAU);ctx.stroke()});ctx.globalAlpha=1;
   for(const o of G.ores)if(o.locked&&!o.slag)drawOre(o,true,true);
   // hub + lamp lens flare
   ctx.fillStyle='#b8692c';ctx.beginPath();ctx.arc(CX,CY,16,0,TAU);ctx.fill();
