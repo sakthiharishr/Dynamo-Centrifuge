@@ -201,7 +201,10 @@ function drawOre(o,lit,locked){
 function drawHUD(){
   const c=G.c;film(BAR);
   // letterbox HUD
-  txt(`${c.key}`,24,30,c.col,30,'left',TF,400,2);txt(c.sub.toUpperCase(),24+ctx.measureText(c.key).width+70,30,'#8a939b',16,'left',SF,600,3);
+  txt(`${c.key}`,24,30,c.col,30,'left',TF,400,2);
+  ctx.font=`400 30px ${TF}`;if(ctx.letterSpacing!==undefined)ctx.letterSpacing='2px';
+  const keyW=ctx.measureText(c.key).width;if(ctx.letterSpacing!==undefined)ctx.letterSpacing='0px';
+  txt(c.sub.toUpperCase(),24+keyW+18,30,'#8a939b',16,'left',SF,600,3);
   const tl=Math.max(0,G.left);txt(`${Math.floor(tl/60)}:${String(Math.floor(tl%60)).padStart(2,'0')}`,W-24,32,tl<15?REDC:WHITE,32,'right',TF,400,2);
   txt(`PAR ${c.par}s`,W-110,30,G.t<=c.par?'#6dffa8':'#8a939b',16,'right',TF,400,2);
   if(muted)txt('MUTED [M]',W-210,30,AMBER,16,'right',TF,400,2);
