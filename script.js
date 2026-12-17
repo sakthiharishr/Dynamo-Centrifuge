@@ -76,7 +76,7 @@ function loadLevel(i){
     for(let k=0;k<nOre;k++)batch.push({ty:k,d:ORE[k].d*rnd(.95,1.05),f:.04,a:baseA+k*(TAU/nTot)+rnd(-.22,.22),locked:false});
     for(let k=0;k<sl;k++)batch.push({ty:-1,d:rnd(1,3),f:.04,a:baseA+(nOre+k)*(TAU/nTot)+rnd(-.22,.22),locked:false,slag:true});queue.push(batch)}
   G={c,ores:queue.shift(),queue,waveT:c.wave,total:c.ores,t:0,anim:0,left:c.time,w:0,thr:0,rot:0,aim:-Math.PI/2,hull:3,spikeT:c.spike?rnd(...c.spike):Infinity,warn:false,brace:0,
-     flare:0,flares:c.flare,fx:[],parts:[],shake:0,flash:0,punch:0,slow:0,slowT:0,latchCd:0,hits:0,ended:false,ending:false,cam:{z:1,x:0,y:0,r:0},redFx:0};
+     flare:0,flares:c.flare,fx:[],parts:[],shake:0,flash:0,punch:0,slow:0,slowT:0,latchCd:0,hits:0,ended:false,ending:false,cam:{z:1,x:0,y:0,r:0},redFx:0,intakeFx:0};
   paused=false;held.l=held.r=0;mouseAim=null;
 }
 function startLevel(i,withStory){loadLevel(i);if(withStory){story={lines:STORY[i],idx:0,t:0,after:'play'};S='STORY';braam()}else S='PLAY'}
@@ -119,8 +119,8 @@ function update(dt){
     if(G.spikeT<=0){if(G.brace>0){G.fx.push({x:CX,y:CY-40,t:0,text:'BRACED',big:1});G.shake=.2;clank()}else{G.w=Math.max(0,G.w-.45);damage('TORQUE SPIKE')}G.spikeT=rnd(...c.spike);G.warn=false}}
   G.brace=Math.max(0,G.brace-dt);G.flare=Math.max(0,G.flare-dt);G.latchCd-=dt;
   // intake: the next wave drops in
-  if(G.queue.length&&!G.ended){G.waveT-=dt;if(G.waveT<=0){G.waveT=c.wave;G.ores.push(...G.queue.shift());G.fx.push({x:CX,y:CY-60,t:0,text:'INTAKE · NEW ORE'});G.shake=Math.max(G.shake,.15);clank();burst(CX,CY,'#8a939b',30)}}
-  G.shake=Math.max(0,G.shake-rawDt);G.flash=Math.max(0,G.flash-rawDt*1.5);G.punch=Math.max(0,G.punch-rawDt);G.redFx=Math.max(0,G.redFx-rawDt);
+  if(G.queue.length&&!G.ended){G.waveT-=dt;if(G.waveT<=0){G.waveT=c.wave;G.ores.push(...G.queue.shift());G.fx.push({x:CX,y:CY-60,t:0,text:'INTAKE · NEW ORE'});G.shake=Math.max(G.shake,.15);G.intakeFx=1;clank();burst(CX,CY,'#8a939b',30)}}
+  G.shake=Math.max(0,G.shake-rawDt);G.flash=Math.max(0,G.flash-rawDt*1.5);G.punch=Math.max(0,G.punch-rawDt);G.redFx=Math.max(0,G.redFx-rawDt);G.intakeFx=Math.max(0,G.intakeFx-rawDt*1.8);
   for(let i=G.parts.length-1;i>=0;i--){const p=G.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt;if(p.t<=0){G.parts[i]=G.parts[G.parts.length-1];G.parts.pop()}}
   for(let i=G.fx.length-1;i>=0;i--){if((G.fx[i].t+=dt)>=1.4)G.fx.splice(i,1)}
   hum();
@@ -189,6 +189,7 @@ function drawPit(){
   ctx.fillStyle=flareGrad;ctx.fillRect(CX-90,CY-90,180,180);
   ctx.fillStyle='rgba(255,200,140,.18)';ctx.fillRect(CX-260,CY-1.5,520,3);
   ctx.strokeStyle=sl?REDC:AMBER;ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,R+32,G.aim-.06,G.aim+.06);ctx.stroke();
+  if(G.intakeFx>0){ctx.strokeStyle='#8a939b';ctx.globalAlpha=G.intakeFx*.6;ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,20+(1-G.intakeFx)*(R*.8),0,TAU);ctx.stroke();ctx.globalAlpha=1}
   G.parts.forEach(p=>{ctx.globalAlpha=clamp(p.t*1.5,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,3)});ctx.globalAlpha=1;
   ctx.restore();
 }
