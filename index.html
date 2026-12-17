@@ -1,0 +1,59 @@
++<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamo Centrifuge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Dynamo Centrifuge</h1>
+  <p>A valley in the dark. One spinning drum. One engineer.</p>
+</header>
+<section class="case">
+  <div class="frame">
+    <canvas id="cv" width="1280" height="720" tabindex="0" aria-label="Dynamo Centrifuge game. Press Enter to start."></canvas>
+    <div class="bar">
+      <button id="bUp" class="alt">Spin + (↑)</button>
+      <button id="bDown" class="alt">Spin − (↓)</button>
+      <button id="bBrace" class="alt">Brace (Shift)</button>
+      <button id="bFlare" class="alt">Flare (Q)</button>
+      <button id="bStart">Continue (Enter)</button>
+      <button id="bRestart" class="alt">Restart (R)</button>
+      <button id="bLevels" class="alt">Chapters (L)</button>
+      <button id="bSkip" class="alt">Skip scene (S)</button>
+    </div>
+  </div>
+</section>
+
+<section class="help">
+  <div>
+    <h2>The story</h2>
+    <p>The valley city of Halden is losing power, pit by pit. Deep underground, a rookie engineer, gruff crew chief <b>Mara</b>, a nervous lamp drone called <b>Pip</b> and the grid AI <b>V.O.L.T.Z.</b> have one night to sort the ore and restart the turbines before the whole valley goes dark.</p>
+  </div>
+  <div>
+    <h2>How to play</h2>
+    <p><b>1.</b> Set the drum's spin into the <b>green band</b>. It stays there, so there's nothing to hold. Heavy ore flies to the outer ring, light ore stays in.</p>
+    <p><b>2.</b> Ores that reach their own ring <b>glow</b>. Point the lamp at them and <b>click</b> to latch. Latch every ore to restart the turbine.</p>
+  </div>
+  <div>
+    <h2>Controls</h2>
+    <ul>
+      <li>Spin: <kbd>↑</kbd> <kbd>↓</kbd>, the scroll wheel, or click the gauge.</li>
+      <li>Lamp: move the mouse or trackpad (or <kbd>←</kbd> <kbd>→</kbd>). Latch: click, <kbd>Space</kbd> or <kbd>F</kbd>.</li>
+      <li><kbd>Shift</kbd> braces during an alarm. <kbd>Q</kbd> fires your one flare.</li>
+      <li><kbd>Enter</kbd> continues, <kbd>S</kbd> skips a scene, <kbd>R</kbd> restarts, <kbd>Esc</kbd> pauses, <kbd>L</kbd> opens chapters, <kbd>M</kbd> mutes.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Five chapters</h2>
+    <p>Pit 7: learn the spin. Lights Out: only the lamp shows ore. Backspin: brace against torque spikes. Slag: don't latch the red pieces. The Core: everything, with the clock running down.</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* VOICE: a movie trailer, low brass hits and white title cards on black
+   IDEA: a disaster film set in a power pit under a blacked-out valley city
+   PICTURE: the playable canvas, letterboxed, lit only by one lamp
+   COLOUR and TYPE: near-black steel, sodium amber lamp, warning red, ore green/blue/gold; Bebas Neue titles, Inter subtitles
+   LAYOUT: modest title, game housing, short help cards */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#07090b);--ink:light-dark(#111418,#e9ecef);--mut:light-dark(#5a6168,#9aa3ab);--case:#000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;line-height:1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{max-width:1320px;margin:0 auto;padding:20px max(3vw,12px) 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.top h1{font-size:clamp(36px,5vw,52px)}.top p{margin:0;color:var(--mut)}
+.case{max-width:1320px;margin:0 auto;padding:0 max(3vw,12px)}
+.frame{background:var(--case);border-radius:12px;padding:8px;box-shadow:0 20px 50px -18px #000c}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000;touch-action:none;outline:none}
+canvas:focus-visible{box-shadow:0 0 0 3px #ffb347}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #333;background:#ffb347;color:#111;cursor:pointer}
+.bar button.alt{background:#14181c;color:#e9ecef}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.help{max-width:1320px;margin:0 auto;padding:26px max(3vw,12px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 36px}
+.help h2{font-size:28px;margin-bottom:6px}.help p,.help li{color:var(--mut);margin:0 0 6px}.help ul{margin:0;padding-left:1.1em}
+kbd{font:600 13px Inter,sans-serif;padding:1px 7px;border-radius:5px;border:1px solid currentColor}
