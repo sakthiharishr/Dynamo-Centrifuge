@@ -115,7 +115,7 @@ function update(dt){
   const wp=Math.max(0,G.w);
   for(const o of G.ores){if(o.locked)continue;o.f+=(clamp(o.d*wp*wp*.5,0,1)-o.f)*Math.min(1,2.4*dt);o.a+=G.w*2.4*c.spin*dt*(o.slag?.6:1)} // slag tumbles slower, so it drifts past the ore instead of shadowing it
   // spikes
-  if(c.spike&&!G.ended){G.spikeT-=dt;G.warn=G.spikeT<1.6;
+  if(c.spike&&!G.ended){const wasWarn=G.warn;G.spikeT-=dt;G.warn=G.spikeT<1.6;if(!wasWarn&&G.warn)alarm();
     if(G.spikeT<=0){if(G.brace>0){G.fx.push({x:CX,y:CY-40,t:0,text:'BRACED',big:1});G.shake=.2;clank()}else{G.w=Math.max(0,G.w-.45);damage('TORQUE SPIKE')}G.spikeT=rnd(...c.spike);G.warn=false}}
   G.brace=Math.max(0,G.brace-dt);G.flare=Math.max(0,G.flare-dt);G.latchCd-=dt;
   // intake: the next wave drops in
@@ -399,5 +399,6 @@ function braam(kind=0){if(!AC||muted)return;try{const t=AC.currentTime;[55,82.4,
 function noise(d,f0,f1,v){if(!AC||muted)return;try{const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),dd=b.getChannelData(0);for(let i=0;i<n;i++)dd[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
   const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=b;fl.type='bandpass';fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.value=v;s.connect(fl).connect(g).connect(AC.destination);s.start()}catch(e){}}
 const whoosh=(v=.3)=>noise(.5,300,2400,v),clank=()=>noise(.12,2500,900,.35),tick=()=>noise(.05,1800,1800,.15);
+function alarm(){if(!AC||muted)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.24)}catch(e){}}
 function thud(){if(!AC||muted)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(AC.destination);o.start();o.stop(t+.55)}catch(e){}}
 }
