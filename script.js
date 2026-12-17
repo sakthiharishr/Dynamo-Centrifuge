@@ -369,7 +369,7 @@ cv.addEventListener('wheel',e=>{if(S!=='PLAY')return;e.preventDefault();setThrot
 function enter(){audioOn();if(S==='MENU')chooseLevel(menuSel);else if(S==='STORY')storyNext();
   else if(S==='RESULT'){if(lvl<LEVELS.length-1){menuSel=lvl+1;startLevel(lvl+1,true)}else startEnding()}else if(S==='LOSE')startLevel(lvl,false)}
 function restart(){audioOn();if(S==='MENU'||S==='STORY')return;startLevel(lvl,false)}
-function toMenu(){S='MENU';story=null;paused=false;held.l=held.r=0;mouseAim=null;menuSel=lvl;G=null}
+function toMenu(){S='MENU';story=null;paused=false;held.l=held.r=0;mouseAim=null;menuSel=lvl;G=null;hum()}
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k===' '||k.startsWith('arrow'))e.preventDefault();
   if(S==='PLAY'&&!paused){if(k==='arrowleft'||k==='a')held.l=1;if(k==='arrowright'||k==='d')held.r=1}
