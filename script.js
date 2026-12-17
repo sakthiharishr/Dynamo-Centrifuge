@@ -138,8 +138,8 @@ function storyNext(){story.idx++;story.t=0;whoosh(.15);const ln=story.lines[stor
 function storyDone(){if(story.after==='play'){loadLevel(lvl);S='PLAY';story=null;return}S='MENU';G=null;story=null;menuSel=LEVELS.length-1}
 
 /* ---------- film look: grain, vignette, letterbox ---------- */
-const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);
-  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);return ctx.createPattern(c,'repeat')})();
+const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256),buf=new Uint32Array(im.data.buffer);
+  for(let i=0;i<buf.length;i++){const v=(Math.random()*255)|0;buf[i]=(255<<24)|(v<<16)|(v<<8)|v}g.putImageData(im,0,0);return ctx.createPattern(c,'repeat')})();
 const vigGrad=(()=>{const v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');return v})();
 const pitGrad=(()=>{const g=ctx.createRadialGradient(CX,CY,40,CX,CY,620);g.addColorStop(0,'#1a2026');g.addColorStop(1,'#050607');return g})();
 const flareGrad=(()=>{const fl=ctx.createRadialGradient(CX,CY,2,CX,CY,90);fl.addColorStop(0,'rgba(255,230,180,.9)');fl.addColorStop(.2,'rgba(255,180,90,.25)');fl.addColorStop(1,'rgba(255,160,80,0)');return fl})();
