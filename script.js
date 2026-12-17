@@ -197,7 +197,8 @@ function drawOre(o,lit,locked){
   if(o.slag){const p=.6+.4*Math.sin(G.anim*8+o.a*5);ctx.fillStyle=`rgba(255,59,59,${p})`;ctx.shadowColor=REDC;ctx.shadowBlur=16;ctx.beginPath();
     for(let i=0;i<7;i++){const a=i/7*TAU,r=(i%2?7:12);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.fill();ctx.shadowBlur=0;return}
   const ready=ringOf(o.f)===o.ty,col=ORE[o.ty].c;
-  if(ready&&!locked){ctx.strokeStyle=col;ctx.globalAlpha=.5+.5*Math.sin(G.anim*10);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,17,0,TAU);ctx.stroke();ctx.globalAlpha=1}
+  if(ready&&!locked){ctx.strokeStyle=col;ctx.globalAlpha=.5+.5*Math.sin(G.anim*10);ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,17,0,TAU);ctx.stroke();
+    ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(x,y,22,0,TAU);ctx.stroke();ctx.globalAlpha=1}
   ctx.shadowColor=col;ctx.shadowBlur=locked?6:ready?22:6;ctx.fillStyle=locked?col:ready?col:'rgba(200,210,220,.55)';ctx.beginPath();ctx.arc(x,y,locked?7:10,0,TAU);ctx.fill();ctx.shadowBlur=0;
   if(!ready&&!locked){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,10,0,TAU);ctx.stroke()}
 }
