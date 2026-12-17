@@ -333,6 +333,7 @@ function syncButtons(){
   $('bUp').disabled=!play;$('bDown').disabled=!play;
   $('bBrace').disabled=!play||!G.c.spike;
   $('bFlare').disabled=!play||G.flares<=0||G.flare>0;
+  $('bStart').disabled=!!play;
   $('bRestart').disabled=S==='MENU'||S==='STORY';
   $('bLevels').disabled=S==='MENU';
   $('bSkip').disabled=S!=='STORY';
