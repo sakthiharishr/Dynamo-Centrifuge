@@ -323,13 +323,17 @@ requestAnimationFrame(frame);
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
 function chooseLevel(i){if(!unlocked(i)){thud();return}menuSel=i;audioOn();startLevel(i,true)}
 function aimAt(x,y){if(S==='PLAY'&&G&&!paused){G.aim=Math.atan2(y-CY,x-CX);mouseAim=1}}
-cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);aimAt(x,y)});
+let dragGauge=false;
+const gaugeHit=(x,y)=>x>=50&&x<=154&&y>=100&&y<=600;
+cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(dragGauge&&S==='PLAY'){setThrottle((150+420-y)/420);return}aimAt(x,y)});
 cv.addEventListener('pointerdown',e=>{audioOn();cv.focus();const[x,y]=pos(e);
   if(S==='MENU'){const c=cards().find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);if(c)chooseLevel(c.i);return}
   if(S==='STORY'){storyNext();return}
   if(S!=='PLAY'){enter();return}
-  if(x>=50&&x<=154&&y>=100&&y<=600){setThrottle((150+420-y)/420);return} // click the gauge to set spin
+  if(gaugeHit(x,y)){dragGauge=true;setThrottle((150+420-y)/420);return} // click or drag the gauge to set spin
   aimAt(x,y);latch()});
+window.addEventListener('pointerup',()=>{dragGauge=false});
+window.addEventListener('pointercancel',()=>{dragGauge=false});
 cv.addEventListener('wheel',e=>{if(S!=='PLAY')return;e.preventDefault();setThrottle(G.thr+(e.deltaY<0?.025:-.025))},{passive:false});
 function enter(){audioOn();if(S==='MENU')chooseLevel(menuSel);else if(S==='STORY')storyNext();
   else if(S==='RESULT'){if(lvl<LEVELS.length-1){menuSel=lvl+1;startLevel(lvl+1,true)}else startEnding()}else if(S==='LOSE')startLevel(lvl,false)}
@@ -351,7 +355,7 @@ window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k===' '||k==='f')latch();if(k==='shift')brace();if(k==='q')flare();
 });
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a')held.l=0;if(k==='arrowright'||k==='d')held.r=0});
-window.addEventListener('blur',()=>{held.l=held.r=0});
+window.addEventListener('blur',()=>{held.l=held.r=0;dragGauge=false});
 const $=id=>document.getElementById(id);
 $('bUp').onclick=()=>{audioOn();setThrottle(G?G.thr+.025:0);cv.focus()};$('bDown').onclick=()=>{audioOn();setThrottle(G?G.thr-.025:0);cv.focus()};
 $('bBrace').onclick=()=>{audioOn();brace();cv.focus()};$('bFlare').onclick=()=>{audioOn();flare();cv.focus()};
