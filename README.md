@@ -1,38 +1,61 @@
-# Dynamo Centrifuge: Cinematic Edition
+# Dynamo Centrifuge
 
-A movie-trailer-style physics game. It's a single file: open `index.html` in any browser, with no build step or server.
+A browser game about sorting ore with a spinning drum. Open `index.html` in any modern browser. No build step or server is needed.
 
 ## Story
-The valley city of **Halden** is losing power, pit by pit. Deep underground, a rookie engineer, crew chief **Mara**, the lamp drone **Pip** and the grid AI **V.O.L.T.Z.** have one night to sort the ore and restart the turbines. The chapters play out as trailer cards ("THE MACHINE / FIGHTS BACK"), cinematic shots with film subtitles, and a final scene where the valley's lights come back on, followed by a credits roll.
 
-## How to play
-1. **Set the spin into the green band.** Use `↑` `↓` (`W` `S`), the scroll wheel, or click and drag on the gauge. It stays where you set it, so there's nothing to hold. The physics: an ore settles at radius ∝ density × spin², so heavy ore flies to the outer ring and light ore stays inner.
-2. **Ores that reach their own ring glow.** Point the lamp (move the mouse or trackpad, or use `←` `→` / `A` `D`) using the rim reticle and **click** (or `Space` / `F`) to latch them.
-3. Latch every ore, delivered in waves from the intake chute, to restart the turbine. The HUD shows your par time target, active brace/flare countdown bars, and mute status.
+The valley city of **Halden** is losing power. Deep underground, a rookie engineer, crew chief **Mara**, lamp drone **Pip** and grid AI **V.O.L.T.Z.** have one night to sort the ore and restart the turbines.
+
+## How to Play
+
+1. **Set the spin** into the green band. It stays where you set it. Heavy ore flies to the outer ring and light ore stays near the centre.
+2. **Aim the lamp** at an ore that is glowing in its own ring.
+3. **Latch it.** Latch every ore to restart the turbine before time runs out. Ore arrives in waves.
+
+## Controls
+
+| Action | Input |
+|---|---|
+| Change spin | `↑` `↓`, `W` `S`, scroll wheel, or click the gauge |
+| Aim lamp | Mouse, trackpad, `←` `→`, or `A` `D` |
+| Latch ore | Click, `Space`, or `F` |
+| Brace | `Shift` |
+| Flare | `Q` |
+| Continue | `Enter` |
+| Skip scene | `S` |
+| Restart | `R` |
+| Pause | `Esc` or `P` |
+| Chapter menu | `L` |
+| Mute | `M` |
 
 ## Chapters
-| # | Chapter | New idea |
+
+| # | Chapter | What's new |
 |---|---|---|
-| 1 | Pit 7 | Learn the spin (the whole pit is lit) |
-| 2 | Lights Out | Darkness: you only see what the lamp touches. `Q` fires one flare |
-| 3 | Backspin | Torque spikes: press `Shift` during the red alarm to brace, or lose hull |
-| 4 | Slag | Red slag pieces: the beam turns red when slag is inside it, so don't latch |
-| 5 | The Core | Everything, faster, with a narrow lamp |
+| 1 | Pit 7 | Learn the spin with the whole pit lit |
+| 2 | Lights Out | You see only what the lamp touches. One flare available |
+| 3 | Backspin | Torque spikes: brace during the alarm or the hull cracks |
+| 4 | Slag | Don't latch the red slag pieces |
+| 5 | The Core | Everything together, faster, with a narrower lamp |
 
-**Stars:** ★ cleared, ★ no hull damage, ★ under par time. Clearing a chapter unlocks the next, and best scores are saved in the browser.
+## Scoring
 
-## The cinematic layer
-- Letterbox bars, film grain, vignette, a lens flare on the lamp, and volumetric dust in the beam.
-- A camera that drifts toward the lamp, punches in on each latch, shakes on spikes, and goes into slow motion with a dutch tilt on the final latch ("TURBINE ONLINE").
-- Trailer "braam" hits, whooshes, and a drum hum whose pitch follows the spin.
+Each chapter awards up to three stars:
 
-## Keys
-`Enter` continue, `S` skip the scene, `R` restart, `Esc` pause, `L` chapters, `M` mute.
+- ★ Clear the chapter
+- ★ Take no hull damage
+- ★ Finish under par time
 
-## Tested
-Bots played every chapter:
-- A fast bot clears all five with ★★★.
-- A human-paced bot that sweeps the lamp slowly, reacts to alarms in 0.45 s and respects the red slag beam clears Slag and The Core with ★★★.
-- Ignoring alarms loses Backspin, Slag and The Core, and doing nothing loses every chapter.
+Clearing a chapter unlocks the next one. Stars and best scores are saved in your browser.
 
-Fonts: Bebas Neue and Inter (SIL OFL) from Google Fonts.
+## Files
+
+| File | Contents |
+|---|---|
+| `index.html` | Page structure |
+| `style.css` | Styles |
+| `script.js` | Game logic, drawing and sound |
+
+## Credits
+
+Game by **Sakthi Harish R**. Fonts: Bebas Neue and Inter (SIL OFL) from Google Fonts.
